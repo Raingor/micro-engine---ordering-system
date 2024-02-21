@@ -70,7 +70,7 @@ class Printer_DeamFoodComModel{
 		return $result;
 	}
 	/**
-	 * 365 s1 
+	 * 365 s1
 	*/
 	public function printer365s1($deviceNo,$key,$content,$times)
 	{
@@ -251,7 +251,7 @@ class Printer_DeamFoodComModel{
 		logging_run("全部出现");
 		return $content;
 	}
-	protected function create_guid($namespace = '') {   
+	protected function create_guid($namespace = '') {
 	  static $guid = '';
 	  $uid = uniqid("", true);
 	  $data = $namespace;
@@ -262,8 +262,8 @@ class Printer_DeamFoodComModel{
 	  $data .= $_SERVER['REMOTE_ADDR'];
 	  $data .= $_SERVER['REMOTE_PORT'];
 	  $hash = strtoupper(hash('ripemd128', $uid . $guid . md5($data)));
-	  $guid = '' .  
-	      substr($hash, 0, 8) . 
+	  $guid = '' .
+	      substr($hash, 0, 8) .
 	      '-' .
 	      substr($hash, 8, 4) .
 	      '-' .
@@ -278,7 +278,7 @@ class Printer_DeamFoodComModel{
 	public function setLineType($arr, $A = 19, $B = 7, $C = 6){
 		$content = "";
 		foreach ($arr as $k5 => $v5) {
-	        $name = $v5['title'];
+	        $name = "<B>".$v5['title']."</B>";// 加粗菜名
 	        $price = $v5['price'];
 	        $num = $v5['num'];
 	        $kw3 = '';
@@ -371,7 +371,7 @@ class Printer_DeamFoodComModel{
 		$payMoney = $log['pay_price'];
 		if(!empty($printerArr)){
 			//判断是否为扫桌号小程序订餐
-			
+
 			$print = $this;
 			$goodsArr = json_decode($log['goods_list'],true);//商品列表
 			foreach ($printerArr as $printer) {
@@ -436,7 +436,7 @@ class Printer_DeamFoodComModel{
 										}else{
 											$goodsHtml .= "订单号 <FB>".$log['ordersn']."</FB>\r\n\r\n";
 										}
-										
+
 										$goodsHtml .= "<FS2>".$goodsInfo['name']." x1</FS2>\r\n\r\n<FB>备注：".$log['remark']."</FB>\r\n\r\n";
 										$goodsHtml .= "--------------------------------\r\n";
 										$x++;
@@ -461,7 +461,7 @@ class Printer_DeamFoodComModel{
 									}
 								}
 							}
-							
+
 						}
 						$printerConf = json_decode($printer['print_data'],true);
 						$content = ((empty($printerConf['printer_yilianyun_new']['times'])||$printerConf['printer_yilianyun_new']['times']=='1') ? '':"<MN>".$printerConf['printer_yilianyun_new']['times']."</MN>").$goodsHtml;
@@ -469,9 +469,10 @@ class Printer_DeamFoodComModel{
 					$apiKey = $printerConf['printer_yilianyun_new']['apikey'];
 					$msign = $printerConf['printer_yilianyun_new']['msign'];
 					$result = $print->printerYilianyunNew($printerConf['printer_yilianyun_new']['url'],$printerConf['printer_yilianyun_new']['partner'],$printerConf['printer_yilianyun_new']['machine_code'],$content,$apiKey,$msign);
-				}elseif($printer['type'] == '1'){//飞鹅
+				}
+                elseif($printer['type'] == '1'){//todo 飞鹅
 					if(empty($printer['print_type'])){//判断打印类型
-						$content = "<CB>".$storeInfo['name']."</CB><BR>";
+						$content = "<CB>".$storeInfo['name']."[$orderTypeStr]</CB><BR>";// 添加点餐类型 $orderTypeStr
 						if($log['order_type'] != '2'){
 							$content .= "取餐号 <B>".$orderNumber."</B><BR><BR>";
 							if(!empty($deskInfo['name'])){
@@ -495,7 +496,7 @@ class Printer_DeamFoodComModel{
 								if(is_array($goodsInfo['options'])){
 									foreach ($goodsInfo['options'] as $optionsIndex => $optionsInfo) {
 										if($optionsInfo['count']>0){
-											
+
 											$printConArr[] = array(
 												'title'	=>	$goodsInfo['name']."-".$optionsInfo['name'],
 												'num'	=>	$optionsInfo['count'],
@@ -507,7 +508,7 @@ class Printer_DeamFoodComModel{
 							}
 						}
 
-						
+
 						if($log['order_type'] == '2'){
 							if($log['pbox_fee'] > 0){
 								$printConArr[] = array(
@@ -589,11 +590,11 @@ class Printer_DeamFoodComModel{
 									}
 								}
 							}
-							
+
 						}
 					}
 					$result = $print->printerFeie($printerConf['printer_feie']['url'],$printerConf['printer_feie']['user'],$printerConf['printer_feie']['ukey'],$printerConf['printer_feie']['deviceNo'],$content,$printerConf['printer_feie']['times']);
-				
+
 				}elseif($printer['type'] == '2'){//365 s1
 					$printerConf = json_decode($printer['print_data'],true);
 					if(empty($printer['print_type'])){//判断打印类型
@@ -636,7 +637,7 @@ class Printer_DeamFoodComModel{
 							$content .= setSpacing("配送费",22).setSpacing("",5).setSpacing($log['send_fee'],5)."\n";
 						}
 						$content .= "--------------------------------\n";
-						
+
 						$content .= "支付时间：".date('Y-m-d H:i:s')."\n\n";
 						if($log['enoughdeduct'] > 0){
 							$content .= "满减优惠：".$log['enoughdeduct']."元\n\n";
@@ -700,7 +701,7 @@ class Printer_DeamFoodComModel{
 									}
 								}
 							}
-							
+
 						}
 					}
 					$result = $print->printer365s1($printerConf['printer_365s1']['deviceNo'],$printerConf['printer_365s1']['key'],$content,$printerConf['printer_365s1']['times']);
