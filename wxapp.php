@@ -654,7 +654,8 @@ class Deam_foodModuleWxapp extends WeModuleWxapp {
 				'createtime'	=>	TIMESTAMP,
 				'is_prompt'		=>	'0',
 				'pbox_fee'		=>	@number_format($_GPC['pbox_fee'],2,".",""),
-				'order_type'	=>	trim($_GPC['order_type']) == 'takeout' ? '2' : '1',
+//				'order_type'	=>	trim($_GPC['order_type']) == 'takeout' ? '2' : '1',
+				'order_type'	=>	trim($_GPC['order_type']),
 				'pay_type'		=>	$pay_type,//1微信，2余额
 				'send_fee'		=>	@number_format($_GPC['send_fee'],2,".",""),
 				'address_info'	=>	$address_info,
