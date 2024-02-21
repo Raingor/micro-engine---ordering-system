@@ -278,7 +278,7 @@ class Printer_DeamFoodComModel{
 	public function setLineType($arr, $A = 19, $B = 7, $C = 6){
 		$content = "";
 		foreach ($arr as $k5 => $v5) {
-	        $name = "<B>".$v5['title']."</B>";// 加粗菜名
+	        $name = $v5['title'];
 	        $price = $v5['price'];
 	        $num = $v5['num'];
 	        $kw3 = '';
@@ -335,7 +335,9 @@ class Printer_DeamFoodComModel{
 	              }
 	              $price = $price.$kw1;
 	        }
-	        $content .= $head.$tail.' '.$num.' '.$price.'<BR>';
+
+//	        $content .= $head.$tail.' '.$num.' '.$price.'<BR>';// 加粗菜名
+	        $content .= '<B>'.$head.$tail.'</B> '.$num.' '.$price.'<BR>';// 加粗菜名
     	}
     	return $content;
 	}
@@ -357,9 +359,9 @@ class Printer_DeamFoodComModel{
 		}
 		if($log['order_type'] == '1'){
 			$orderTypeStr = "堂食";
-			if( empty($deskInfo) ){
-				$orderTypeStr = "自取";
-			}
+//			if( empty($deskInfo) ){
+//				$orderTypeStr = "自取";
+//			}
 		}else{
 			$orderTypeStr = "外卖";
 		}
