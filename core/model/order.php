@@ -175,7 +175,8 @@ class Order_DeamFoodModel
 			if($log['order_type'] != '2'){
 				//获取该门店今日已接订单数
 				$todaytime = strtotime(date('Y-m-d'));
-				$orderCount = pdo_fetchcolumn("SELECT COUNT(*) FROM ".tablename('deamx_food_order')." WHERE uniacid=:uniacid and store_id=:store_id and (status>=2 OR status = '-1') and receivetime>=:todaytime and order_type=:order_type",array(':uniacid'=>$_W['uniacid'],':store_id'=>$store_id,':todaytime'=>$todaytime,':order_type'=>'1'));
+//				$orderCount = pdo_fetchcolumn("SELECT COUNT(*) FROM ".tablename('deamx_food_order')." WHERE uniacid=:uniacid and store_id=:store_id and (status>=2 OR status = '-1') and receivetime>=:todaytime and order_type=:order_type",array(':uniacid'=>$_W['uniacid'],':store_id'=>$store_id,':todaytime'=>$todaytime,':order_type'=>'1'));
+				$orderCount = pdo_fetchcolumn("SELECT COUNT(*) FROM ".tablename('deamx_food_order')." WHERE uniacid=:uniacid and store_id=:store_id and (status>=2 OR status = '-1') and receivetime>=:todaytime and order_type in (1,3)",array(':uniacid'=>$_W['uniacid'],':store_id'=>$store_id,':todaytime'=>$todaytime));
 				$orderNumber = "A".sprintf("%03d",$orderCount);//取单号
 				$updateResult = pdo_update('deamx_food_order', array(
 					'order_number' => $orderNumber
