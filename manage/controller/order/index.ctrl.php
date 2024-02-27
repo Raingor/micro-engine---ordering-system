@@ -29,7 +29,7 @@ if($operation == 'list'){
 		$condition .= " and status = ".$status;
 	}
 	if($method == 'getself'){
-		$condition .= " and order_type = 1";
+		$condition .= " and order_type in (1,3)";
 	}elseif($method == 'takeout'){
 		$condition .= " and order_type = 2";
 	}
