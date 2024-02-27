@@ -168,11 +168,11 @@
 	    <!--按钮组-->
 	    <div class="order-bottom">
 	    	<a class="btn btn-default btn-sm" data-toggle="tooltip" data-placement="top" data-original-title="打印订单" href="{php echo manage_url(array('r'=>'order','ac'=>'index','op'=>'print_order','orderid'=>$orderItem['id'],'method'=>trim($_GPC['method'])))}"><i class="icon icon-print"></i></a>
-	    	{if $orderItem['order_type'] == '1'}
+	    	{if $orderItem['order_type'] == '1' || $orderItem['order_type'] == '3'}
             <a class="call-bell btn btn-default btn-sm" data-toggle="tooltip" data-placement="top" data-original-title="叫号取餐" data-orderid="{$orderItem['id']}"><i class="icon icon-lingsheng"></i></a>
             {/if}
 	    	{if in_array('store_class_deal',$user_permissionArr) || in_array('store_order_deal',$user_permissionArr)}
-	    	{if $orderItem['order_type'] == '1'}
+	    	{if $orderItem['order_type'] == '1' || $orderItem['order_type'] == '3'}
 		    	{if $orderItem['status']=='1'}
 		    	<a class="btn btn-default btn-sm" onclick="return confirm('确认接单？\r\n接单后无法取消');return false;" href="{php echo manage_url(array('r'=>'order','ac'=>'index','op'=>'deal','status'=>'2','orderid'=>$orderItem['id'],'method'=>'getself'))}"><i class="icon icon-order-recive"></i></a>
 		    	{elseif $orderItem['status']=='2'}
