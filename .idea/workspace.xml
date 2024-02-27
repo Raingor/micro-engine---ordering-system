@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f9506375-9376-4056-b461-815fc3d7c9e3" name="Default Changelist" comment="加粗了菜名，在店名上加上区分订单类型">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="f9506375-9376-4056-b461-815fc3d7c9e3" name="Default Changelist" comment="调整后台订单列表模版">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/manage/controller/order/index.ctrl.php" beforeDir="false" afterPath="$PROJECT_DIR$/manage/controller/order/index.ctrl.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/manage/template/default/store/order2.html" beforeDir="false" afterPath="$PROJECT_DIR$/manage/template/default/store/order2.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,9 +143,9 @@
     </option>
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="php743" />
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectFrameBounds" fullScreen="true">
     <option name="y" value="23" />
     <option name="width" value="1680" />
@@ -281,19 +282,19 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/manage/template/default/store/tpl" />
@@ -364,7 +365,8 @@
       <workItem from="1562235973441" duration="4152000" />
       <workItem from="1562650551079" duration="3240000" />
       <workItem from="1563325755527" duration="57174000" />
-      <workItem from="1708496431698" duration="2519000" />
+      <workItem from="1708496431698" duration="4227000" />
+      <workItem from="1709001017325" duration="1233000" />
     </task>
     <task id="LOCAL-00001" summary="加粗了菜名，在店名上加上区分订单类型">
       <option name="closed" value="true" />
@@ -374,7 +376,47 @@
       <option name="project" value="LOCAL" />
       <updated>1708498862604</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="加粗了菜名，在店名上加上区分订单类型">
+      <option name="closed" value="true" />
+      <created>1708498984220</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1708498984220</updated>
+    </task>
+    <task id="LOCAL-00003" summary="加粗了菜名，在店名上加上区分订单类型">
+      <option name="closed" value="true" />
+      <created>1708500101393</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1708500101393</updated>
+    </task>
+    <task id="LOCAL-00004" summary="后台订单同步堂食和自提">
+      <option name="closed" value="true" />
+      <created>1709001408394</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1709001408394</updated>
+    </task>
+    <task id="LOCAL-00005" summary="后台订单同步堂食和自提">
+      <option name="closed" value="true" />
+      <created>1709001705665</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1709001705665</updated>
+    </task>
+    <task id="LOCAL-00006" summary="调整后台订单列表模版">
+      <option name="closed" value="true" />
+      <created>1709002074356</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1709002074356</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
@@ -411,7 +453,9 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="加粗了菜名，在店名上加上区分订单类型" />
-    <option name="LAST_COMMIT_MESSAGE" value="加粗了菜名，在店名上加上区分订单类型" />
+    <MESSAGE value="后台订单同步堂食和自提" />
+    <MESSAGE value="调整后台订单列表模版" />
+    <option name="LAST_COMMIT_MESSAGE" value="调整后台订单列表模版" />
   </component>
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/manage/template/default/store/printer.html">

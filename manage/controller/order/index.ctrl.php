@@ -362,7 +362,7 @@ if ($operation == 'list') {
             itoast("订单状态非待配送状态", manage_url(array('r' => 'order', 'ac' => 'index', 'op' => 'list', 'method' => $method)), $itoastStatus);
         }
     } elseif ($to_status == '3') {//->已完成/配送成功
-        if ($orderinfo['order_type'] == '1') {
+        if ($orderinfo['order_type'] == '1'||$orderinfo['order_type'] == '3') {
             if ($orderinfo['status'] == '2') {
                 pdo_update("deamx_food_order", array('status' => $to_status), array('uniacid' => $_W['uniacid'], 'id' => $orderid));
                 if ($isMobile) {
